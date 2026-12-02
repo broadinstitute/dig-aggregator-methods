@@ -164,8 +164,9 @@ def run_METAL_metadata():
 def upload(phenotype, ancestry, final_file):
     f_out = f'{s3_out}/out/metaanalysis/bottom-line/staging/hierarchical/{phenotype}/{ancestry}'
     subprocess.check_call(['aws', 's3', 'cp', 'outputs/recipe.txt', f'{f_out}/'])
-    subprocess.check_call(['aws', 's3', 'cp', f'outputs/{final_file}.tsv', f'{f_out}/'])
+    subprocess.check_call(['aws', 's3', 'cp', f'outputs/{final_file}.tsv', f'{f_out}/bottom_line.tsv'])
     subprocess.check_call(['aws', 's3', 'cp', f'outputs/metadata_run.tsv', f'{f_out}/'])
+    subprocess.check_call(['aws', 's3', 'cp', 'outputs/', f'{f_out}/debug_files/', '--recursive'])
     subprocess.check_call(['touch', '_SUCCESS'])
     subprocess.check_call(['aws', 's3', 'cp', '_SUCCESS', f'{f_out}/'])
     os.remove('_SUCCESS')
