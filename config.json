@@ -2,7 +2,7 @@
     "aws": {
         "project": "pigean-regression-3",
         "input": {
-            "bucket": "dig-pigean-paper-regression-3"
+            "bucket": "dig-analysis-data"
         },
         "output": {
             "bucket": "dig-pigean-paper-regression-3"
