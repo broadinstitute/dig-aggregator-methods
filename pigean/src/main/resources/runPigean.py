@@ -48,7 +48,7 @@ def get_gene_sets(model):
             inputs += ['--X-list', f'{downloaded_files}/{gene_set_info["name"]}/{gene_set_info["file"]}']
         p_infs += ['--p-noninf', str(gene_set_info['p-inf'])]
     if len(inputs) > 0:
-        return inputs + p_infs
+        return inputs # DO NOT INCLUDE p_infs
     else:
         raise Exception(f'Invalid gene set size {model}')
 
@@ -63,6 +63,7 @@ def trait_type_command(trait_type):
                      '--gwas-pos-col', 'POS',
                      '--gwas-p-col', 'P',
                      '--gwas-n-col', 'N',
+                     '--gwas-se-col', 'SE',
                      '--gwas-z-source', 'p'
                      ]
         elif file_name == 'gene_list.tsv':
@@ -94,37 +95,37 @@ base_cmd = [
     '--exons-loc-file-huge', f'{downloaded_files}/validation_main.NCBI37.3.plink.gene.exons.loc',
     '--seed', '1', '--deterministic',
     '--sigma-power', '-2',
-    '--update-hyper', 'none',
+    '--update-hyper', 'p',
     '--filter-gene-set-p', '0.005',
     '--max-num-gene-sets', '5000',
     '--output-detail', 'full',
     '--write-gibbs-global-filtered-summaries',
     '--num-chains', '10',
-    '--disable-stall-detection',
     '--gibbs-schedule', 'retained',
     '--max-gb', '32.0',
     '--debug-level', '3',
     '--track-filtered-beta-uncorrected-mode', 'none',
-    '--gibbs-engine', 'parallel-prefilter',
-    '--gibbs-enable', 'inner-matmul,inner-fused,inner-batching,compiled-prefilter,inner-cache64,huge-prior-softmax,static-correlation,compiled-moments',
+    '--gibbs-schedule', 'retained',
     '--gene-stats-out', os.path.abspath('outputs/gs.out'),
     '--gene-set-stats-out', os.path.abspath('outputs/gss.out'),
     '--gene-gene-set-stats-out', os.path.abspath('outputs/ggss.out'),
     '--gene-effectors-out', os.path.abspath('outputs/ge.out'),
-    '--params-out', os.path.abspath('outputs/p.out')
+    '--params-out', os.path.abspath('outputs/p.out'),
+    '--warnings-file', os.path.abspath('outputs/warnings.txt')
 ]
 
 
 def run_pigean(trait_type, model):
     os.makedirs('outputs', exist_ok=True)
     cmd = base_cmd + trait_type_command(trait_type) + get_gene_sets(model)
-    subprocess.check_call(cmd, cwd=f'{downloaded_files}/pigean/src')
+    with open('outputs/run.log', 'w') as f:
+        subprocess.check_call(cmd, cwd=f'{downloaded_files}/pigean/src', stdout=f, stderr=subprocess.STDOUT, text=True)
 
 
 def make_metadata(trait_type, trait_group, phenotype, model, started, finished, success):
     with open('run_metadata.txt', 'w') as f:
         f.write('repository=https://github.com/flannick/pigean.git\n')
-        f.write('commit=8f4c619c2c946b62fc303dc60af82989820bc727\n')
+        f.write('commit=d111c567aef5a3a9a68841b93476ecc11cf6504a\n')
         f.write(f'trait_group={trait_group}\n')
         f.write(f'phenotype={phenotype}\n')
         f.write(f'model={model}\n')
@@ -150,7 +151,7 @@ def upload(file_name, file_path):
 
 def upload_data(trait_group, phenotype, model):
     file_path = f'{s3_out}/out/pigean/staging/pigean/{trait_group}/{phenotype}/{model}/'
-    for file in ['gs.out', 'gss.out', 'ggss.out', 'ge.out', 'p.out']:
+    for file in ['gs.out', 'gss.out', 'ggss.out', 'ge.out', 'p.out', 'warnings.txt', 'run.log']:
         upload(f'outputs/{file}', file_path)
     success(file_path)
 
