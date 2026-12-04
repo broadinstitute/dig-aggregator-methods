@@ -151,7 +151,7 @@ def upload(file_name, file_path):
 
 def upload_data(trait_group, phenotype, model):
     file_path = f'{s3_out}/out/pigean/staging/pigean/{trait_group}/{phenotype}/{model}/'
-    for file in ['gs.out', 'gss.out', 'ggss.out', 'ge.out', 'p.out', 'warnings.txt', 'run.log']:
+    for file in ['gs.out', 'gss.out', 'ggss.out', 'ge.out', 'p.out', 'warnings.txt']:
         upload(f'outputs/{file}', file_path)
     success(file_path)
 
@@ -159,6 +159,7 @@ def upload_data(trait_group, phenotype, model):
 def upload_metadata(trait_group, phenotype, model):
     file_path = f'{s3_out}/out/pigean/staging/pigean/{trait_group}/{phenotype}/{model}/'
     upload('run_metadata.txt', file_path)
+    upload('run.log', file_path)
 
 
 def main():
