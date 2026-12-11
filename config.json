@@ -1,6 +1,7 @@
 {
     "aws": {
         "project": "pigean-regression-3",
+        "genomeBuild": "GRCh37",
         "input": {
             "bucket": "dig-pigean-paper-regression-3"
         },
