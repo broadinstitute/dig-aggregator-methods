@@ -17,7 +17,7 @@ sudo aws s3 cp s3://dig-analysis-bin/pigean/models/ . --recursive
 
 sudo yum -y install git
 sudo git clone https://github.com/flannick/pigean.git
-sudo git -C pigean checkout d111c567aef5a3a9a68841b93476ecc11cf6504a
+sudo git -C pigean checkout 8c45e5cf27660c4a66d4a7e6095ec4ad65df5efb
 sudo aws s3 cp s3://dig-analysis-data/out/pigean/staging/combined/ . --recursive
 
 # install dependencies

@@ -101,11 +101,12 @@ base_cmd = [
     '--output-detail', 'full',
     '--write-gibbs-global-filtered-summaries',
     '--num-chains', '10',
-    '--gibbs-schedule', 'retained',
+    '--gibbs-schedule', 'export-qc',
     '--max-gb', '32.0',
     '--debug-level', '3',
     '--track-filtered-beta-uncorrected-mode', 'none',
-    '--gibbs-schedule', 'retained',
+    '--min-n-ratio', '0.5',
+    '--min-gwas-inverse-variance-ratio', '0.5',
     '--gene-stats-out', os.path.abspath('outputs/gs.out'),
     '--gene-set-stats-out', os.path.abspath('outputs/gss.out'),
     '--gene-gene-set-stats-out', os.path.abspath('outputs/ggss.out'),
@@ -125,7 +126,7 @@ def run_pigean(trait_type, model):
 def make_metadata(trait_type, trait_group, phenotype, model, started, finished, success):
     with open('run_metadata.txt', 'w') as f:
         f.write('repository=https://github.com/flannick/pigean.git\n')
-        f.write('commit=d111c567aef5a3a9a68841b93476ecc11cf6504a\n')
+        f.write('commit=8c45e5cf27660c4a66d4a7e6095ec4ad65df5efb\n')
         f.write(f'trait_group={trait_group}\n')
         f.write(f'phenotype={phenotype}\n')
         f.write(f'model={model}\n')
@@ -159,7 +160,7 @@ def upload_data(trait_group, phenotype, model):
 def upload_metadata(trait_group, phenotype, model):
     file_path = f'{s3_out}/out/pigean/staging/pigean/{trait_group}/{phenotype}/{model}/'
     upload('run_metadata.txt', file_path)
-    upload('run.log', file_path)
+    upload('outputs/run.log', file_path)
 
 
 def main():
