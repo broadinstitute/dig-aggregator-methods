@@ -43,7 +43,7 @@ def get_num_cells():
 def run_nmf_liger(tissue, cell_type):
     try:
         subprocess.check_call([
-            'Rscript', f'{downloaded_files}/run_liger_nmf_h5ad.R',
+            'Rscript', f'{downloaded_files}/sc-inmf/run_liger_nmf.R',
             '--h5ad', 'inputs/data.h5ad',
             '--signatures', f'{downloaded_files}/{tissue}_liger.gmt',
             '--outdir', 'outputs',

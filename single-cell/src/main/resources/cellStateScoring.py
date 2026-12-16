@@ -29,14 +29,8 @@ def build_combined(tissue, cell_type, dataset):
     gene_set_files = all_files(tissue, cell_type, dataset, 'gene_sets.gmt')
 
     with open('combined/gene_sets.gmt', 'w') as f:
-        header = None
         for file in gene_set_files:
             with open(file, 'r') as f_in:
-                if header is None:
-                    header = f_in.readline()
-                    f.write(header)
-                else:
-                    _ = f_in.readline()
                 for line in f_in:
                     f.write(line)
 

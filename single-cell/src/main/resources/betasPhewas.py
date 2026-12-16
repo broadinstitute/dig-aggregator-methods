@@ -21,14 +21,8 @@ def run_pigean(dataset, kind, tissue, cell_type):
         path = f'gene_sets/{kind}/{tissue}/{cell_type}/{dataset}/gene_sets.gmt'
     if len(glob.glob(path)) > 0:
         with open(f'combined/{kind}/{cell_type}.gmt', 'w') as f:
-            header = None
             for file in glob.glob(path):
                 with open(file, 'r') as f_in:
-                    if header is None:
-                        header = f_in.readline()
-                        f.write(header)
-                    else:
-                        _ = f_in.readline()
                     for line in f_in:
                         f.write(line)
         cmd = [
