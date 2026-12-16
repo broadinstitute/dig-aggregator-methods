@@ -1,6 +1,7 @@
 {
     "aws": {
         "project": "portal",
+        "genomeBuild": "GRCh37",
         "input": {
             "bucket": "dig-analysis-data"
         },
