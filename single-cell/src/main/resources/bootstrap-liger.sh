@@ -30,6 +30,9 @@ cd ../
 sudo rm hdf5-1.14.4-3.tar.gz
 sudo rm -r hdf5-1.14.4-3
 
+sudo yum -y install git
+sudo git clone -b adapt-h5ad https://github.com/psmadbec/sc-inmf.git sc-inmf
+
 sudo aws s3 cp s3://dig-analysis-bin/single_cell/liger/ ./ --recursive
 
 sudo yum install -y python3-devel
